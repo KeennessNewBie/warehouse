@@ -81,69 +81,47 @@ open -e ~/.zshrc.pre-oh-my-zsh
 ```bash
 ZSH_THEME="agnoster"
 ```
-
 保存并重载（`source ~/.zshrc`）后，终端的色彩瞬间丰富了起来，配合经典的箭头样式，整个终端的“高级感”直接溢出屏幕。
-
-
 ![](https://cdn.nlark.com/yuque/0/2026/png/22566502/1774011171167-bec4d337-c290-40b4-91ca-e8efcd2273de.png)
-
 ⚠️ **关于 Ghostty 的特别防坑提醒：**
-
 Ghostty 支持极其硬核的高级特性（如 24-bit color 和 GPU 加速），但在配置时需要注意：
-
 + **字体乱码警告：** 如果你选的主题（比如我们刚用的 `agnoster`）带有很多特殊的电力线（Powerline）图标，你必须安装并配置 **Nerd
   Fonts** 字体，否则那些酷炫的箭头会变成一个个尴尬的“方块乱码”。（我们在 Ghostty 的配置文件里已经帮你配好了合适的字体，记得安装对应的字体文件包哦）
 + **多端同步：** 你在 Ghostty 里看到的这些 Oh My Zsh 提示符样式，回到 Mac 自带的 Terminal.app 里也会是一模一样的效果。如果自带终端乱码了，记得去
   `设置 -> 描述文件 -> 文本 -> 字体` 里同样修改为带图标的字体。
   效果见下图
-
-![](https://cdn.nlark.com/yuque/0/2026/png/22566502/1774011394634-b15ecd9f-28a8-42cd-870e-7d9452e816ef.png)
-
-![](https://cdn.nlark.com/yuque/0/2026/png/22566502/1774011725401-50090e03-0b4a-4e71-a7e1-62868a78ab3b.png)
-
+  ![](https://cdn.nlark.com/yuque/0/2026/png/22566502/1774011394634-b15ecd9f-28a8-42cd-870e-7d9452e816ef.png)
+  ![](https://cdn.nlark.com/yuque/0/2026/png/22566502/1774011725401-50090e03-0b4a-4e71-a7e1-62868a78ab3b.png)
 ### 2.4 `.zshrc` 进阶建议配置（老司机的秘密）
 
 **1. 精简用户信息（隐藏就是最高级的炫耀）**
 
 每次敲命令前面都带着长长的 `用户名@主机名`，实在是不够极简。在 `.zshrc` 的**最后一行**添加：
-
 ```bash
 DEFAULT_USER=$USER
 ```
-
 然后执行 `source ~/.zshrc`。这样你的终端就会隐藏掉冗长的用户名，变得极简且精致。
-
-
 ![](https://cdn.nlark.com/yuque/0/2026/png/22566502/1774012262449-0e458c38-3c2d-4036-bb3a-37bdebcf9d90.png)
-
 **2. 缩短路径显示（治好 agnoster 的痛点）**
-
 `agnoster` 主题有一个致命伤：如果你进入了一个“俄罗斯套娃”般的极深项目目录（比如
 `~/Documents/work/project/src/main/java/com/your/company/...`），那这串路径能直接占满整行，留给你敲命令的地方比在北京买个卫生间还小。
-
 **一针见血的解法：** 在 `.zshrc` 的**最末尾**添加这段代码，它会将过长的路径优雅地缩写（只显示最后两个层级的目录）：
-
 ```bash
 # 限制路径显示层级，只显示最后两个目录
 prompt_dir() {
   prompt_segment blue $CURRENT_FG '%2~'
 }
 ```
-
 **3. 配置 Ghostty 的鼠标点击跳转（宛如 IDE 的体验）**
-
 Ghostty 有个神级功能：你可以像在 IDEA 或 VS Code 里一样，按住键盘按键点击路径，直接打开文件！在 `~/.config/ghostty/config`
 中确保有这一行（其实这属于 Ghostty 的内置魔法，默认开启）：
-
 ```bash
 # 按住 Shift 点击路径或 URL 可直接捕获打开（Ghostty 配置）
 mouse-shift-capture = true
 ```
-
 ## 第三步：注入灵魂 —— 黑科技插件
 ### 3.1 自动补全 & 语法高亮（手残党福音）
 这是提升终端体验最明显、最直观的两个功能。依次在终端运行以下两条命令进行安装：
-
 ```bash
 # 1. zsh-autosuggestions（自动补全，基于历史记录，敲过一次终身受用）：
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
@@ -151,80 +129,55 @@ git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-m
 # 2. zsh-syntax-highlighting（语法高亮，命令输错会变红，防呆设计）：
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
 ```
-
-
 ![](https://cdn.nlark.com/yuque/0/2026/png/22566502/1774011241759-0a4d55f1-58a4-4ec1-ab7f-d1ffb4a7073c.png)
-
 **最后一步激活：** 在你的 `.zshrc` 文件里找到 `plugins=(git)` 这一行，大胆地把它改造成：
-
 ```bash
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 ```
-
 ### 3.2 Oh My Zsh 自带的偷懒神器：`extract` 和 `z` 插件
 既然都改了 plugins，不如再加点料。将 `plugins` 修改为：
-
 ```bash
 plugins=(git z extract zsh-autosuggestions zsh-syntax-highlighting)
 ```
-
 + `**z**`：智能路径跳转。比如你经常去 `~/Documents/work/sentinel`，下次只需输入 `z sen` 就能瞬间瞬移过去，再也不用像个憨憨一样一层层
   `cd` 敲 Tab 了。
 + `**extract**`：万能解压。不管是 `.zip`、`.tar.gz` 还是反人类的 `.7z`，以后统一只用一个命令解决战斗：`x 文件名`。（忘掉那些
   `tar -zxvf` 的绕口令吧！）
-
 ## 第四步：让 `ls` 再次伟大：`eza`
 是时候抛弃简陋的自带 `ls` 了。使用 `**eza**` 代替它，你将获得一个自带图标、自带 Git 状态标识的“极品”列表效果。
-
 ### 4.1 极速安装：
 ```bash
 brew install eza
 ```
-
 ### 4.2 别名配置（注入灵魂）
 安装完成后，最精彩的部分来了。打开你的 `.zshrc`，在文件末尾添加以下别名（Alias）：
-
 ```bash
 # 使用 eza 代替传统的 ls，添加图标、显示 Git 状态、按目录优先排序
 alias ls='eza --icons --git --group-directories-first'
 alias ll='eza -lh --icons --git --group-directories-first'
 alias lt='eza --tree --level=2 --icons' # 树状显示，洞察项目结构的神器
 ```
-
 保存并运行 `source ~/.zshrc`。
-
 **见证奇迹的时刻到了！**
 现在，在你的目录或者任何一个 Java 项目目录下输入 `ls` 或 `ll`，你会看到：
 + 文件夹前面有专属的目录图标 📂。
 + `.java` 或其他代码文件前面会出现迷人的语言图标 ☕。
 + 如果这是一个 Git 仓库，文件权限旁边会直白地告诉你该文件是 Modified 还是 New！
-
-
 ![](https://cdn.nlark.com/yuque/0/2026/png/22566502/1774015321891-467aae54-55f1-4564-887a-c97fee94da40.png)
-
 ## 第五步：终极杀器 —— Yazi 文件管理器
 到这里我们的 Ghostty 已经基本武装到了牙齿。但是等一下，我还要掏出一个压箱底的神器！
 **Yazi = 新一代“超快 + 类 GUI 体验”的终端文件管理器**，用 Rust 编写，快到起飞。
-
 ### 5.1 全家桶安装
 官方文档指路：[https://yazi-rs.github.io/docs/installation#homebrew](https://yazi-rs.github.io/docs/installation#homebrew)
-
 一次性安装 Yazi 及它依赖的各种预览工具：
-
 ```bash
 brew install yazi ffmpeg-full sevenzip jq poppler fd ripgrep fzf zoxide resvg imagemagick-full font-symbols-only-nerd-font
 ```
-
 ⚠️ *注：因为依赖比较全（涵盖了视频、图片、PDF的预览支持），安装可能需要泡杯咖啡耐心等待个 10 分钟左右。*
-
 安装之后，在终端中输入 `yazi` 命令打开。如果看到类似下方的界面，恭喜你成功了！现在你可以直接脱离鼠标，用纯键盘在终端里丝滑地管理文件了。
-
-
 ![](https://cdn.nlark.com/yuque/0/2026/png/22566502/1774016092625-59f9495a-0ef8-47fe-9c82-48b18dddeeca.png)
-
 ### 5.2 基础操作（手感宛如打游戏）
 在终端输入 `y` 或 `yazi` 启动。它的操作逻辑极其符合直觉（Vim 党的狂欢）：
-
 + **方向键 / hjkl**：
     - `←` / `h`：退回上一级目录。
   - `↓` / `j`：向下移动光标。
@@ -232,7 +185,6 @@ brew install yazi ffmpeg-full sevenzip jq poppler fd ripgrep fzf zoxide resvg im
     - `→` / `l`：进入目录或打开文件。
 + **智能预览**：当你停在一个文件上时，右侧窗口会自动显示内容（代码高亮展示、图片直接预览、PDF 甚至视频信息一览无余）。
 + **退出**：轻按 `q`。
-
 ### 5.3 进阶快捷键（效率狂魔必备）
 
 | **按键**      | **功能**                          |
@@ -247,9 +199,7 @@ brew install yazi ffmpeg-full sevenzip jq poppler fd ripgrep fzf zoxide resvg im
 ### 5.4 让 Yazi 体验满级的两个隐藏配置
 #### **A. 解决“退出即失踪”的痛点**
 默认情况下，你在 Yazi 里如入无人之境地切换了半天目录，按 `q` 退出后，发现终端居然还停留在你最初进入 Yazi 时的那个老地方。这怎么能忍？
-
 **老中医偏方：** 在你的 `.zshrc` 末尾添加这个官方强烈推荐的 Hook 脚本：
-
 ```bash
 function y() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
@@ -260,10 +210,8 @@ function y() {
 	rm -f -- "$tmp"
 }
 ```
-
 保存并 `source ~/.zshrc`。
 以后你只需输入极其简短的 `**y**` 来启动 Yazi。当你退出时，终端会自动 `cd` 到你最后停留在 Yazi 里的那个目录。完美衔接！
-
 #### **B. 在 Ghostty 中享受原生的图片预览**
 由于你尊贵地选择了 Ghostty 终端，它原生支持顶级的 Kitty 图形协议！
 这意味着 Yazi 会自动识别你的终端环境并开启高清图片预览。赶紧去找个存满壁纸或表情包的文件夹试试吧——那种在纯文字终端里丝滑刷图的反差感，真的会让你爽到停不下来！
